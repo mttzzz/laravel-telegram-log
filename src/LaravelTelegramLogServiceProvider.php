@@ -31,7 +31,7 @@ class LaravelTelegramLogServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        $this->mergeConfigFrom(__DIR__ . '/../config/telegramLog.php', 'telegramLog');
+        $this->mergeConfigFrom(__DIR__.'/../config/telegramLog.php', 'telegramLog');
 
         // Register the service the package provides.
         $this->app->singleton('laraveltelegramlog', function ($app) {
@@ -42,7 +42,7 @@ class LaravelTelegramLogServiceProvider extends ServiceProvider
     /**
      * Get the services provided by the provider.
      *
-     * @return array
+     * @return array<int, string>
      */
     public function provides()
     {
@@ -58,7 +58,7 @@ class LaravelTelegramLogServiceProvider extends ServiceProvider
     {
         // Publishing the configuration file.
         $this->publishes([
-            __DIR__ . '/../config/telegramLog.php' => config_path('telegramLog.php'),
+            __DIR__.'/../config/telegramLog.php' => config_path('telegramLog.php'),
         ], 'telegramLog.config');
 
         // Publishing the views.

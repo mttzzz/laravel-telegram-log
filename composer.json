@@ -18,6 +18,9 @@
         "illuminate/support": "*"
     },
     "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^10.1|^11.1"
     },
     "autoload": {
         "psr-4": {
@@ -28,6 +31,21 @@
         "psr-4": {
             "mttzzz\\LaravelTelegramLog\\Tests\\": "tests"
         }
+    },
+    "scripts": {
+        "pint": "pint",
+        "pint:check": "pint --test",
+        "phpstan": "phpstan analyse --no-progress --memory-limit=2G",
+        "check": [
+            "@pint:check",
+            "@phpstan"
+        ]
+    },
+    "scripts-descriptions": {
+        "pint": "Форматирование всего кода",
+        "pint:check": "Проверка форматирования без правок",
+        "phpstan": "Линт и типы: larastan, level max",
+        "check": "Всё, без чего не пушат: формат и PHPStan"
     },
     "extra": {
         "laravel": {

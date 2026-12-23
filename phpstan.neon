@@ -1,0 +1,11 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: max
+    # env() разрешён только здесь: вне конфига он не видит .env, когда конфиг закэширован.
+    configDirectories:
+        - config
+    paths:
+        - config
+        - src
