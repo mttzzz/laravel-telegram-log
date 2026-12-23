@@ -61,6 +61,12 @@ class Telegram
      */
     private static function send(array|string $message): void
     {
+        $token = self::setting('token');
+        $chatId = self::setting('chat_id');
+        if ($token === '' || $chatId === '') {
+            return;
+        }
+
         $appName = self::setting('app_name');
         $text = '*'.$appName.'* '.PHP_EOL
             .'*'.self::setting('app_env').'* '.PHP_EOL
@@ -68,7 +74,7 @@ class Telegram
             .'```json'.json_encode($message, 64 | 128 | 256).'```';
 
         $query = [
-            'chat_id' => config('telegramLog.chat_id'),
+            'chat_id' => $chatId,
             'text' => $text,
             'parse_mode' => 'Markdown',
         ];
@@ -80,7 +86,7 @@ class Telegram
             $query['reply_markup'] = json_encode($keyboard);
         }
 
-        $api = 'https://api.telegram.org/bot'.self::setting('token');
+        $api = 'https://api.telegram.org/bot'.$token;
 
         /* Без ->throw(): 429 / ошибочный статус не должны бросать исключение —
            уведомление просто не доставлено (fire-and-forget). Connection-ошибки
