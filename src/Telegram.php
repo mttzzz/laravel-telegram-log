@@ -43,8 +43,9 @@ class Telegram
     public static function handleRequestException(RequestException $exception) : array
     {
         $data = $exception->response->json();
-        if (empty($data)) {
-            xml_parse_into_struct(xml_parser_create(), $exception->response->body(), $data, $index);
+        /* Тело ответа бывает и скаляром JSON ("Unauthorized", 5, true): это не массив, шлём его как текст. */
+        if (!is_array($data) || $data === []) {
+            xml_parse_into_struct(xml_parser_create(), $exception->response->body(), $data);
         }
         return empty($data) ?  ['message' => (string)$exception->response->body()] :$data;
     }

@@ -2,6 +2,12 @@
 
 All notable changes to `LaravelTelegramLog` will be documented in this file.
 
+## Unreleased
+
+### Fixed
+- `Telegram::log()` с `RequestException`, у которого тело ответа — скаляр JSON (`"Unauthorized"`, `5`, `true`),
+  бросал `TypeError` наружу. Теперь такое тело уходит в уведомление текстом.
+
 ## Version 2.4.8
 
 ### Fixed
