@@ -2,7 +2,7 @@
 
 All notable changes to `LaravelTelegramLog` will be documented in this file.
 
-## Unreleased
+## Version 2.5.0
 
 ### Changed
 - Запасных токена и чата в пакете больше нет: `TELEGRAM_LOG_BOT_TOKEN` и `TELEGRAM_LOG_CHAT_ID` задаёт приложение.
