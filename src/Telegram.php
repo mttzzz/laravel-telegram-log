@@ -52,8 +52,8 @@ class Telegram
 
     private static function send(array $message) : void
     {
-        $text = '*' . env('APP_NAME') . '* ' . PHP_EOL
-            . '*' . env('APP_ENV') . '* ' . PHP_EOL
+        $text = '*' . config('telegramLog.app_name') . '* ' . PHP_EOL
+            . '*' . config('telegramLog.app_env') . '* ' . PHP_EOL
             . '* Message: * ' . PHP_EOL
             . '```json' . json_encode($message, 64 | 128 | 256) . '```';
 
@@ -76,7 +76,7 @@ class Telegram
         if (mb_strlen($text) < 4096) {
             Http::get('https://api.telegram.org/bot' . config('telegramLog.token') . '/sendMessage', $query);
         } else {
-            Http::asMultipart()->attach('document', $text, env('APP_NAME') . '.txt')
+            Http::asMultipart()->attach('document', $text, config('telegramLog.app_name') . '.txt')
                 ->post('https://api.telegram.org/bot' . config('telegramLog.token') . '/sendDocument', $query);
         }
     }

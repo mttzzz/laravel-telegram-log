@@ -7,6 +7,9 @@ All notable changes to `LaravelTelegramLog` will be documented in this file.
 ### Fixed
 - `Telegram::log()` с `RequestException`, у которого тело ответа — скаляр JSON (`"Unauthorized"`, `5`, `true`),
   бросал `TypeError` наружу. Теперь такое тело уходит в уведомление текстом.
+- Имя и окружение приложения в заголовке сообщения берутся из конфига пакета (`telegramLog.app_name`,
+  `telegramLog.app_env`, те же `APP_NAME` и `APP_ENV`): при закэшированном конфиге `env()` вне `config/`
+  возвращает `null`, и заголовок приходил пустым.
 
 ## Version 2.4.8
 
